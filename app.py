@@ -1,4 +1,4 @@
-"""Piyush Mishra — Data Analyst portfolio (Streamlit).
+"""Piyush Mishra — Project Manager portfolio (Streamlit).
 
 All content lives in the data blocks below, so updating the site means
 editing text here, not layout code.
@@ -14,16 +14,17 @@ import streamlit.components.v1 as components
 # ---------------------------------------------------------------------------
 
 NAME = "Piyush Mishra"
-HEADLINE = "Data Analyst"
-TAGLINE = "SQL · Power BI · Python · Tableau"
+HEADLINE = "Project Manager"
+TAGLINE = "Subscriptions · Billing · Product Analytics · FinTech SaaS"
 LOCATION = "Navi Mumbai, India"
+OPEN_TO = "Open to Project & Product Manager roles"
 SUMMARY = (
-    "I turn sales, churn and operations data into decisions. I currently report "
-    "directly to the CEO and business head at IndiaFilings, where my analysis drives "
-    "sales strategy and customer retention. I came to analytics from a BBA in Finance: "
-    "analysing team performance and customer tickets in an operations role showed me "
-    "how much a well-framed number can change a decision, and I have been building on "
-    "that ever since."
+    "Project Manager with 4+ years of experience, including nearly 3 years owning "
+    "subscription, billing and credit operations at IndiaFilings, a FinTech / Legal-Tech "
+    "SaaS company. I find where the product leaks money or time, redesign it, and ship "
+    "the fix with engineering and operations: that work closed a ~₹3 Cr billing leak and "
+    "cut free-credit exposure from ₹1.5 Cr+ to ~₹40L. I back every decision with data "
+    "(SQL, Power BI, Tableau) and bring deep Indian compliance knowledge (GST, TDS, PF, ESI)."
 )
 
 EMAIL = "piyushmishra898@gmail.com"
@@ -32,70 +33,156 @@ GITHUB = "https://github.com/pi-mishra"
 PHONE = "6206224930"
 SHOW_PHONE = False  # set to True to show the phone number publicly
 
-CV_PATH = Path(__file__).parent / "assets" / "Piyush Mishra Data Analyst.pdf"
+CV_PATH = Path(__file__).parent / "assets" / "Piyush Mishra Resume.pdf"
 
 HIGHLIGHTS = [
-    ("62.5%", "faster ticket resolution", "40 → 15 min at magicpin"),
-    ("40", "member team coordinated", "Customer Success, magicpin"),
-    ("30%", "faster task completion", "via new SOPs and workflows"),
-    ("0.97", "R² on sales forecasting", "Rossmann prediction model"),
+    ("~₹3 Cr", "billing leak fixed", "fixed compliance subscriptions"),
+    ("₹1.5 Cr → ₹40L", "free-credit exposure", "credit policy redesign"),
+    ("~₹8 Cr", "monthly transactions onboarded", "business tie-up, IndiaFilings"),
+    ("62.5%", "faster ticket resolution", "40-member team, magicpin"),
+]
+
+# Product case studies (IndiaFilings). Facts only from the resume.
+CASE_STUDIES = [
+    {
+        "title": "Fixing a ~₹3 Cr billing leak",
+        "tag": "Pricing & billing",
+        "problem": "Compliance customers were debited from their incorporation month, "
+                   "even though the service ran all year, so revenue was being lost on "
+                   "every account.",
+        "did": [
+            "Found the flaw in the debit structure.",
+            "Moved the product to fixed compliance subscriptions: monthly for GST, "
+            "financial-year-wise for annual compliance.",
+            "Built fixed subscriptions from scratch, including for the USA.",
+        ],
+        "outcome": "~₹3 Cr saved (one-time).",
+    },
+    {
+        "title": "Cutting free-credit exposure by 70%+",
+        "tag": "Credit policy",
+        "problem": "Free credits granted to customers had grown into more than ₹1.5 Cr "
+                   "of exposure.",
+        "did": [
+            "Redesigned the credit policy.",
+            "Put controls in place on how credits are issued.",
+        ],
+        "outcome": "Exposure down from ₹1.5 Cr+ to ~₹40L.",
+    },
+    {
+        "title": "Automating the additional-turnover debit",
+        "tag": "Automation",
+        "problem": "The per-financial-year additional-turnover charge depended on "
+                   "manual steps across CRM, ledger and wallet.",
+        "did": [
+            "Automated the flow end to end: CRM completion → ledger data → wallet debit.",
+        ],
+        "outcome": "Charge applied automatically from CRM completion to wallet debit.",
+    },
+    {
+        "title": "Launching UPI mandate subscriptions",
+        "tag": "0 → 1 launch",
+        "problem": "Customers needed a recurring payment option for subscriptions.",
+        "did": [
+            "Built a UPI mandate subscription with monthly bank debit.",
+            "Added customer notifications and calculations on top of existing APIs.",
+        ],
+        "outcome": "Monthly auto-debit subscriptions, built on existing APIs.",
+    },
+    {
+        "title": "Onboarding a ~₹8 Cr / month partner",
+        "tag": "Partnerships",
+        "problem": "A business tie-up handling ~₹8 Cr in monthly transactions needed "
+                   "its statutory filings run through IndiaFilings.",
+        "did": [
+            "Onboarded the partner.",
+            "Integrated PF, ESI, TDS, LWF and NPS filings and reports for the client.",
+        ],
+        "outcome": "Partner live, with ~₹8 Cr in monthly transactions.",
+    },
 ]
 
 EXPERIENCE = [
     {
-        "role": "Process Manager · Data Analyst",
+        "role": "Project Manager – Business & Product Analytics",
         "company": "IndiaFilings",
-        "period": "Feb 2024 – Present",
+        "period": "May 2026 – Present",
         "place": "Navi Mumbai",
         "points": [
-            "Analyse sales, churn and credit data to give the CEO and business head "
-            "actionable recommendations on sales strategy and customer retention.",
-            "Use data to find and ship process improvements with cross-functional teams, "
-            "lifting sales and customer-service quality.",
-            "Query, clean and visualise data in SQL, Excel and Tableau; present findings "
-            "to technical and non-technical audiences.",
+            "Own the end-to-end subscription lifecycle: pricing, credits, renewals, "
+            "upgrades and churn controls.",
+            "Partner with the CEO on strategic initiatives such as marketplace platform "
+            "development and vendor partnerships.",
+            "Onboarded a business tie-up handling ~₹8 Cr in monthly transactions; "
+            "integrated PF, ESI, TDS, LWF and NPS filings and reports for the client.",
+            "Built a UPI mandate subscription: monthly bank debit, customer notifications "
+            "and calculations using existing APIs.",
         ],
     },
     {
-        "role": "Customer Success Associate",
+        "role": "Process Manager – Business & Product Analytics",
+        "company": "IndiaFilings",
+        "period": "Feb 2024 – May 2026",
+        "place": "Navi Mumbai",
+        "points": [
+            "Found a debit-structure flaw and moved to fixed compliance subscriptions "
+            "(monthly GST, FY-wise annual), saving ~₹3 Cr (one-time).",
+            "Redesigned credit policy and controls, cutting free-credit exposure from "
+            "₹1.5 Cr+ to ~₹40L.",
+            "Built fixed subscriptions from scratch, including for the USA, and automated "
+            "the per-FY additional-turnover debit end to end.",
+        ],
+    },
+    {
+        "role": "Data Analytics Upskilling",
+        "company": "Career break",
+        "period": "Jul 2022 – Jan 2024",
+        "place": "Self-study",
+        "points": [
+            "Completed IIM Bangalore's Predictive Analytics course and Infosys "
+            "Springboard's Power BI course; built the analytics projects on this site.",
+        ],
+    },
+    {
+        "role": "Associate, Customer Success",
         "company": "magicpin",
         "period": "Aug 2021 – Jun 2022",
         "place": "Remote",
         "points": [
-            "Coordinated a team of 40 and cut average ticket resolution time by 62.5% "
-            "(40 → 15 minutes), raising customer satisfaction.",
-            "Ran ACPT analysis in SQL and Excel; the insights improved team productivity "
-            "and efficiency.",
-            "Co-wrote workflows and SOPs for the new fashion department, improving task "
-            "completion time by 30%.",
+            "Led a 40-member operations team; cut average ticket resolution time by 62.5% "
+            "(40 → 15 min) and improved CSAT by 35% through workflow redesign.",
+            "Built workflows and SOPs for a new fashion vertical, reducing task completion "
+            "time by 30%.",
         ],
     },
     {
-        "role": "Business Development Associate",
+        "role": "Business Development Executive",
         "company": "Inpravia Global",
         "period": "Nov 2020 – Jul 2021",
-        "place": "Remote",
+        "place": "Ranchi",
         "points": [
-            "Built and managed client relationships, growing sales by up to 6%.",
-            "Shaped online marketing approaches for product and service promotion.",
+            "Managed client acquisition and relationships, contributing to sales growth "
+            "of up to 6%.",
         ],
     },
 ]
 
 SKILLS = {
-    "Analysis & BI": ["SQL", "Power BI", "DAX", "Tableau", "Excel", "Google Sheets"],
-    "Python & ML": ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn"],
-    "Focus areas": ["Data cleaning", "Data visualisation", "Business analysis", "Forecasting"],
-    "Ways of working": ["Leadership", "Problem solving", "Communication", "Teamwork",
-                        "Conflict resolution"],
+    "Product & execution": ["Subscription & billing", "Pricing", "0 → 1 launches",
+                            "Process automation", "SOPs", "Stakeholder management"],
+    "Analytics": ["SQL", "Power BI", "Tableau", "DAX", "Advanced Excel",
+                  "Cohort & churn analysis", "KPI dashboards", "Python"],
+    "Domain": ["GST", "TDS", "PF", "ESI", "LWF", "NPS"],
 }
 
 EDUCATION = [
-    ("B.B.A. Finance", "Ranchi College"),
-    ("Predictive Analytics", "IIM Bangalore"),
-    ("Analyzing & Visualizing Data with Power BI", "PwC"),
-    ("Data Analytics Consulting", "KPMG"),
-    ("Full Stack Data Science", "AlmaBetter · coursework complete, certificate pending"),
+    ("PG Diploma, Data Science", "Symbiosis Centre for Distance Learning · Jan 2025 – Dec 2026"),
+    ("BBA (Finance)", "Ranchi College, Dr. Shyama Prasad Mukherjee University · 2017 – 2020"),
+    ("Predictive Analytics", "IIM Bangalore (SWAYAM) · Dec 2023"),
+    ("Power BI Masterclass", "Infosys Springboard · Sep 2023"),
+    ("Virtual job simulations", "Forage: KPMG Data Analytics Consulting (Sep 2023), "
+                                "PwC Power BI Case Experience (Apr 2023)"),
+    ("AlmaBetter challenges", "Excel, SQL, Python basics, supervised & unsupervised learning · 2023"),
 ]
 
 POWER_BI = "https://app.powerbi.com/view?r="
@@ -277,6 +364,16 @@ header[data-testid="stHeader"] { background: transparent; }
 .mtable td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); color: var(--ink); }
 .mtable tr:first-child td { font-weight: 700; color: var(--accent); }
 
+/* Product case studies */
+.cs p, .cs li { color: var(--muted); line-height: 1.6; font-size: .95rem; margin: 0 0 .3rem; }
+.cs ul { padding-left: 1.1rem; margin: 0 0 .6rem; }
+.cs-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+            font-weight: 600; margin: .8rem 0 .25rem; }
+.cs-outcome { margin-top: .6rem; padding: .6rem .8rem; border-radius: 10px; background: var(--accent-soft);
+              color: #134e4a; font-weight: 700; font-size: .95rem; }
+p.intro { color: var(--muted); margin: -.6rem 0 1.2rem; }
+.stat .num { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] { gap: 1.5rem; border-bottom: 1px solid var(--line); }
 .stTabs [data-baseweb="tab"] { font-weight: 600; font-size: 1rem; padding: .7rem 0; }
@@ -301,7 +398,7 @@ def html(markup: str) -> None:
 html(
     f"""
 <div class="hero">
-  <div class="eyebrow">{LOCATION} · Open to Data Analyst roles</div>
+  <div class="eyebrow">{LOCATION} · {OPEN_TO}</div>
   <h1>{NAME}</h1>
   <div class="role"><b>{HEADLINE}</b> &nbsp;·&nbsp; {TAGLINE}</div>
   <p class="summary">{SUMMARY}</p>
@@ -343,7 +440,27 @@ html(
 # Tabs
 # ---------------------------------------------------------------------------
 
-tab_work, tab_projects, tab_skills = st.tabs(["Experience", "Projects", "Skills & Education"])
+tab_product, tab_work, tab_projects, tab_skills = st.tabs(
+    ["Product work", "Experience", "Analytics projects", "Skills & Education"]
+)
+
+with tab_product:
+    html('<div class="section-title">What I have shipped at IndiaFilings</div>')
+    for row_start in range(0, len(CASE_STUDIES), 2):
+        cols = st.columns(2)
+        for col, c in zip(cols, CASE_STUDIES[row_start:row_start + 2]):
+            with col, st.container(border=True):
+                html(
+                    f"""
+<div class="cs">
+  <span class="ptool">{c['tag']}</span>
+  <div class="ptitle">{c['title']}</div>
+  <div class="cs-label">Problem</div><p>{c['problem']}</p>
+  <div class="cs-label">What I did</div>
+  <ul>{''.join(f'<li>{d}</li>' for d in c['did'])}</ul>
+  <div class="cs-outcome">{c['outcome']}</div>
+</div>"""
+                )
 
 with tab_work:
     html('<div class="section-title">Where I have worked</div>')
@@ -362,7 +479,8 @@ with tab_work:
     )
 
 with tab_projects:
-    html('<div class="section-title">Selected projects</div>')
+    html('<div class="section-title">Analytics projects</div>')
+    html('<p class="intro">Dashboards and machine-learning projects I built while upskilling in data analytics.</p>')
 
     for row_start in range(0, len(PROJECTS), 3):
         cols = st.columns(3)
@@ -423,7 +541,7 @@ with tab_skills:
             "".join(
                 f'<div class="chip-group"><h4>{group}</h4>'
                 + "".join(
-                    f'<span class="chip{"" if i < 2 else " plain"}">{s}</span>'
+                    f'<span class="chip{"" if i < 1 else " plain"}">{s}</span>'
                     for s in items
                 )
                 + "</div>"
@@ -448,6 +566,6 @@ contact = [f'<a href="mailto:{EMAIL}">{EMAIL}</a>', f'<a href="{LINKEDIN}" targe
 if SHOW_PHONE:
     contact.insert(1, PHONE)
 html(
-    f'<div class="foot">Let\'s talk data. &nbsp;{" &nbsp;·&nbsp; ".join(contact)}'
+    f'<div class="foot">Let\'s talk. &nbsp;{" &nbsp;·&nbsp; ".join(contact)}'
     f'<br><br>© {NAME}</div>'
 )

@@ -1,4 +1,4 @@
-# Piyush Mishra — Data Analyst Portfolio
+# Piyush Mishra — Project Manager Portfolio
 
 Live site: https://piyush-mishra.streamlit.app/
 
@@ -13,4 +13,4 @@ streamlit run app.py
 
 ## Updating content
 
-All text lives in the data blocks at the top of `app.py` (`SUMMARY`, `HIGHLIGHTS`, `EXPERIENCE`, `PROJECTS`, `SKILLS`, `EDUCATION`). Set `SHOW_PHONE = True` to show the phone number in the footer.
+All text lives in the data blocks at the top of `app.py` (`SUMMARY`, `HIGHLIGHTS`, `CASE_STUDIES`, `EXPERIENCE`, `PROJECTS`, `SKILLS`, `EDUCATION`). Set `SHOW_PHONE = True` to show the phone number in the footer.
