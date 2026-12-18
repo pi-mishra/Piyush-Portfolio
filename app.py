@@ -1,264 +1,453 @@
-import streamlit as st 
-from streamlit_option_menu import option_menu
-import requests
-from streamlit_lottie import st_lottie
-from PIL import Image
+"""Piyush Mishra — Data Analyst portfolio (Streamlit).
 
+All content lives in the data blocks below, so updating the site means
+editing text here, not layout code.
+"""
 
-st.set_page_config(layout='wide') # setting the page layout
-#funtion to get the image using url
-def load_lottieurl(url):
-    r = requests.get(url)
-    if r.status_code != 200:
-        return None
-    return r.json
-lottie_coder = load_lottieurl("https://lottie.host/9727f156-7507-47cf-b17d-0685fa50ad0e/UbL6kaZfMT.json") #code returns a image
-st.write("##") #gives space
-#align the heading to center
-st.markdown(
-    """
-    <div style="text-align:center;">
-        <h1>PIYUSH MISHRA</h1>
-    </div>
-    """,
-    unsafe_allow_html=True
+from pathlib import Path
+
+import streamlit as st
+import streamlit.components.v1 as components
+
+# ---------------------------------------------------------------------------
+# Content
+# ---------------------------------------------------------------------------
+
+NAME = "Piyush Mishra"
+HEADLINE = "Data Analyst"
+TAGLINE = "SQL · Power BI · Python · Tableau"
+LOCATION = "Navi Mumbai, India"
+SUMMARY = (
+    "I turn sales, churn and operations data into decisions. I currently report "
+    "directly to the CEO and business head at IndiaFilings, where my analysis drives "
+    "sales strategy and customer retention. I came to analytics from a BBA in Finance: "
+    "analysing team performance and customer tickets in an operations role showed me "
+    "how much a well-framed number can change a decision, and I have been building on "
+    "that ever since."
 )
-# creating a button in center to download resume
-st.markdown("""
-<style>
-.stDownloadButton button {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+
+EMAIL = "piyushmishra898@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/pi-mishra/"
+GITHUB = "https://github.com/pi-mishra"
+PHONE = "6206224930"
+SHOW_PHONE = False  # set to True to show the phone number publicly
+
+CV_PATH = Path(__file__).parent / "assets" / "Piyush Mishra Data Analyst.pdf"
+
+HIGHLIGHTS = [
+    ("62.5%", "faster ticket resolution", "40 → 15 min at magicpin"),
+    ("40", "member team coordinated", "Customer Success, magicpin"),
+    ("30%", "faster task completion", "via new SOPs and workflows"),
+    ("0.97", "R² on sales forecasting", "Rossmann prediction model"),
+]
+
+EXPERIENCE = [
+    {
+        "role": "Process Manager · Data Analyst",
+        "company": "IndiaFilings",
+        "period": "Feb 2024 – Present",
+        "place": "Navi Mumbai",
+        "points": [
+            "Analyse sales, churn and credit data to give the CEO and business head "
+            "actionable recommendations on sales strategy and customer retention.",
+            "Use data to find and ship process improvements with cross-functional teams, "
+            "lifting sales and customer-service quality.",
+            "Query, clean and visualise data in SQL, Excel and Tableau; present findings "
+            "to technical and non-technical audiences.",
+        ],
+    },
+    {
+        "role": "Customer Success Associate",
+        "company": "magicpin",
+        "period": "Aug 2021 – Jun 2022",
+        "place": "Remote",
+        "points": [
+            "Coordinated a team of 40 and cut average ticket resolution time by 62.5% "
+            "(40 → 15 minutes), raising customer satisfaction.",
+            "Ran ACPT analysis in SQL and Excel; the insights improved team productivity "
+            "and efficiency.",
+            "Co-wrote workflows and SOPs for the new fashion department, improving task "
+            "completion time by 30%.",
+        ],
+    },
+    {
+        "role": "Business Development Associate",
+        "company": "Inpravia Global",
+        "period": "Nov 2020 – Jul 2021",
+        "place": "Remote",
+        "points": [
+            "Built and managed client relationships, growing sales by up to 6%.",
+            "Shaped online marketing approaches for product and service promotion.",
+        ],
+    },
+]
+
+SKILLS = {
+    "Analysis & BI": ["SQL", "Power BI", "DAX", "Tableau", "Excel", "Google Sheets"],
+    "Python & ML": ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn"],
+    "Focus areas": ["Data cleaning", "Data visualisation", "Business analysis", "Forecasting"],
+    "Ways of working": ["Leadership", "Problem solving", "Communication", "Teamwork",
+                        "Conflict resolution"],
 }
-</style>
-""", unsafe_allow_html=True)
 
-# Reading the content of the PDF file
-with open("assets/Piyush Mishra Data Analyst.pdf", "rb") as pdf_file:
-    pdf_bytes = pdf_file.read()
+EDUCATION = [
+    ("B.B.A. Finance", "Ranchi College"),
+    ("Predictive Analytics", "IIM Bangalore"),
+    ("Analyzing & Visualizing Data with Power BI", "PwC"),
+    ("Data Analytics Consulting", "KPMG"),
+    ("Full Stack Data Science", "AlmaBetter · coursework complete, certificate pending"),
+]
 
-# Creating a download button with the fetched content
-st.download_button(
-        label="📄 Download my CV",
-        data=pdf_bytes,
-        file_name="Piyush Mishra Resume.pdf",
-        mime="application/pdf",
-    )
+POWER_BI = "https://app.powerbi.com/view?r="
+PROJECTS = [
+    {
+        "title": "Rossmann Sales Prediction",
+        "tool": "Python · Regression",
+        "blurb": "Forecasting Rossmann store sales from 1M+ daily records.",
+        "result": "Decision tree: R² 0.973, RMSE 538",
+        "kind": "case",
+        "repo": "https://github.com/pi-mishra/Rossmann-Sales-Prediction-Regression-",
+        "problem": "Predict store sales from store type, promotions, holidays, competition "
+                   "and calendar data (1,017,209 rows × 18 columns after merging two datasets).",
+        "approach": [
+            "Treated nulls by meaning: dropped Promo2 fields with 49% missing, filled "
+            "competition-open dates with the mode and missing competition distance with 0.",
+            "Extracted year, month and day; dropped closed-store rows, which have no sales.",
+            "Removed outliers with IQR, one-hot encoded categoricals, scaled with MinMaxScaler.",
+            "Compared linear, ridge, lasso, decision tree and XGBoost regressors.",
+        ],
+        "findings": [
+            "Store type B had the highest average sales; Monday was the strongest day.",
+            "Promotions lifted sales, and none ran on weekends.",
+            "Public school closures affected 17% of stores.",
+        ],
+        "metrics": [("Decision tree", "0.973", "538"), ("XGBoost", "0.926", "849"),
+                    ("Linear / Ridge / Lasso", "≈0.893", "≈1,021")],
+    },
+    {
+        "title": "Health Insurance Cross-Sell",
+        "tool": "Python · Classification",
+        "blurb": "Which existing vehicle-insurance customers will buy health cover?",
+        "result": "Decision tree: 87.6% validation accuracy",
+        "kind": "case",
+        "repo": "https://github.com/pi-mishra/HEALTH-INSURANCE-CROSS-SELL-PREDICTION",
+        "problem": "Predict customer interest in a cross-sold health insurance policy "
+                   "(381,109 customers, 12 features; only 12.3% interested, so heavily imbalanced).",
+        "approach": [
+            "Handled annual-premium outliers with IQR and multicollinearity with VIF.",
+            "Balanced the training set with SMOTE.",
+            "Compared logistic regression, decision tree and others; tuned with random "
+            "and grid search.",
+        ],
+        "findings": [
+            "Customers aged 38–50 responded most; 20–30 year-olds least.",
+            "Owners of 1–2 year old vehicles and those with past vehicle damage were "
+            "more likely to buy.",
+            "Sales channel 152 outperformed every other channel.",
+        ],
+        "metrics": [("Decision tree", "0.876", "train 0.986"),
+                    ("Logistic regression", "≈0.80", "—")],
+        "metric_headers": ("Model", "Validation acc.", "Notes"),
+    },
+    {
+        "title": "Sales Dashboard",
+        "tool": "Power BI",
+        "blurb": "Interactive sales performance report.",
+        "result": "Live, filterable report",
+        "kind": "embed",
+        "url": POWER_BI + "eyJrIjoiM2I5MWFjYWUtZTk2My00YTI2LTg1YzktMjMzODE0MWFmZDZhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9",
+    },
+    {
+        "title": "Nike Sales Analysis",
+        "tool": "Power BI",
+        "blurb": "Sales analysis report for Nike products.",
+        "result": "Live, filterable report",
+        "kind": "embed",
+        "url": POWER_BI + "eyJrIjoiMmVjYzhhNGQtODJlNi00MzlkLTgyMGQtOWFkZGRlNmRlYTFjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9",
+    },
+    {
+        "title": "Real Estate Analysis",
+        "tool": "Power BI",
+        "blurb": "Property market analysis report.",
+        "result": "Live, filterable report",
+        "kind": "embed",
+        "url": POWER_BI + "eyJrIjoiYWQ4ZDNhMjUtNzAyMy00YmQ1LWE5NjUtNGFmMzAzMzRmYWJlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9",
+    },
+    {
+        "title": "Netflix Content Dashboard",
+        "tool": "Tableau",
+        "blurb": "Movies and TV series on Netflix, explored by genre, country and year.",
+        "result": "Live Tableau Public dashboard",
+        "kind": "embed",
+        "url": "https://public.tableau.com/views/NetflixmovieandTVseriesdashboard/Netflix"
+               "?:showVizHome=no&:embed=true&:toolbar=yes",
+    },
+]
 
-st.write("""
-        Dear Recruiter,
-         """)
-st.write("""
-        
-Greetings! Explore my portfolio to delve into the world of Piyush Mishra, a devoted data enthusiast fueled by a profound interest in the realms of data analysis and reporting. 
-Let me share a brief narrative explaining why, as a BBA finance graduate, I've set my sights on the dynamic field of data analytics. During my tenure at a previous organization, I was tasked with analyzing my colleagues' performance and conducting an overall assessment of customer tickets.
-Presenting these findings to my seniors sparked a genuine fascination for the field of data analytics. 
-         
-         """)
+# ---------------------------------------------------------------------------
+# Page setup and styling
+# ---------------------------------------------------------------------------
 
-st.write("---")
-
-st.markdown(
-    """
-    <div style="text-align:center;">
-        <h3>Connect with me:</h3>
-        <a href="https://www.linkedin.com/in/pi-mishra/" target="_blank">LinkedIn</a> |
-        <span>piyushmishra898@gmail.com</span> |
-        <span>6206224930</span>
-    </div>
-    """,
-    unsafe_allow_html=True
+st.set_page_config(
+    page_title=f"{NAME} · {HEADLINE}",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
-st.write("---")
+st.html(
+    """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-with st.container():
-    selected = option_menu(
-    menu_title = None,
-    options = ['About','Projects'],
-    icons= ['person','code-slash'],
-    orientation= 'horizontal'
-    )
-if selected == 'About':
-    with st.container():
-        col1,col2 = st.columns(2)
-        with col1:
-            st.write('##')
-            st.title("Experience")
+:root {
+  --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
+  --accent: #0f766e; --accent-soft: #ccfbf1; --card: #ffffff; --bg-soft: #f8fafc;
+}
+.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+.stApp button p, .stApp a p, .stTabs [data-baseweb="tab"] p, .stMarkdown, .stMarkdown * {
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+.block-container { max-width: 1120px; padding-top: 2.5rem; padding-bottom: 4rem; }
+header[data-testid="stHeader"] { background: transparent; }
+#MainMenu, footer { visibility: hidden; }
 
-            st.subheader("""
-            Process Manager Data Analyst (Indiafilings)
-            (Feb 2024 - Present, Navi-Mumbai)
-                         
-            • Data-Driven Process Optimization: Leveraged data analysis to identify and implement process improvements, leading to increased sales and improved customer service. Collaborated with cross-functional teams to streamline workflows and enhance operational efficiency.
-                         
-            • Actionable Insights: Analyzed sales, churn, and credit data to provide the CEO and business head with actionable insights. Developed data-driven recommendations to optimize sales strategies and improve customer retention.
-                         
-            •Technical Expertise: Proficient in SQL, Excel, and Tableau for data querying, manipulation, and visualization. Possesses a strong understanding of statistical analysis and data cleaning techniques.
-                         
-            • Effective Communication: Regularly presented data-driven reports and insights to the CEO and business head. Effectively communicated complex data findings to both technical and non-technical audiences.
-            """)
+/* Hero */
+.hero { padding: 2.5rem 0 1.5rem; }
+.eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em;
+           text-transform: uppercase; font-size: .8rem; margin-bottom: .6rem; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; color: var(--ink);
+           line-height: 1.05; margin: 0 0 .4rem; padding: 0; letter-spacing: -0.02em; }
+.hero .role { font-size: clamp(1.1rem, 2.4vw, 1.45rem); color: var(--muted);
+              font-weight: 500; margin-bottom: 1.2rem; }
+.hero .role b { color: var(--ink); font-weight: 600; }
+.hero p.summary { font-size: 1.05rem; line-height: 1.7; color: var(--muted);
+                  max-width: 720px; margin: 0; }
 
-            st.subheader("""
-            Customer Success Associate (magicpin)
-            (August 2021 - June 2022, Remote)
-                         
-             • Managed and coordinated a team of 40 members, achieving a notable 62.5% reduction in average ticket resolution time from 40 minutes to 15 minutes, leading to a substantial increase in customer satisfaction.
-             
-             • Utilized SQL and Excel to perform ACPT analysis, uncovering actionable insights that played a pivotal role in enhancing team productivity and efficiency.
-             
-             • Contributed actively to the creation of workflow and standard operating procedures for a newly established fashion department, resulting in streamlined operations and a 30% improvement in task completion time.
-            """)
+/* Highlight stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0 2rem; }
+.stat { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1.1rem 1.2rem; }
+.stat .num { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.stat .lbl { font-weight: 600; color: var(--ink); font-size: .92rem; margin-top: .2rem; }
+.stat .sub { color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 
-            st.subheader("""
-            Business Development Associate (Inpravia Global)
-            (November 2020 - July 2021, Remote)
-                         
-            • Client relationship development and management, resulting in increased sales up to 6%.
-                         
-            • Strategic formulation of online marketing approaches for product and service promotions.
-                         
-            • Proven track record of fostering client connections to drive successful business outcome.
-            """)
-        with col2:
-            st_lottie(lottie_coder())
-        st.write("---")
-    with st.container():
-        st.subheader(
-            """
-            Skills -
+/* Section titles */
+.section-title { font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: .5rem 0 1.2rem; }
 
-            Areas of Interest: Data Cleaning, Data Visualization, Business Analysis, Forcasting
+/* Timeline */
+.job { position: relative; padding: 0 0 1.8rem 1.6rem; border-left: 2px solid var(--line); }
+.job:last-child { padding-bottom: .2rem; }
+.job::before { content: ''; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px;
+               border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.job .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+.job .role { font-weight: 700; color: var(--ink); font-size: 1.08rem; }
+.job .co { color: var(--accent); font-weight: 600; }
+.job .when { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.job ul { margin: .6rem 0 0; padding-left: 1.1rem; }
+.job li { color: var(--muted); line-height: 1.6; margin-bottom: .35rem; font-size: .97rem; }
 
-            Technical Skills: Python, SQL, Power Bi, DAX, Google Sheets, Excel, Tableau, Scikit-Learn, NumPy, Pandas, Matplotlib, Seaborn
-            
-            Soft Skills: Leadership, Problem Solving, Effective Communication, Teamwork, Conict Resolution
-            """
+/* Chips */
+.chip-group { margin-bottom: 1.2rem; }
+.chip-group h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+                 color: var(--muted); font-weight: 600; margin: 0 0 .55rem; padding: 0; }
+.chip { display: inline-block; padding: .35rem .8rem; margin: 0 .4rem .45rem 0; border-radius: 999px;
+        background: var(--accent-soft); color: #134e4a; font-size: .88rem; font-weight: 500; }
+.chip.plain { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--line); }
+
+/* Education list */
+.edu { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.edu:last-child { border-bottom: none; }
+.edu .t { font-weight: 600; color: var(--ink); }
+.edu .s { color: var(--muted); font-size: .9rem; }
+
+/* Project cards */
+.pcard { height: 100%; }
+.ptool { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--accent);
+         background: var(--accent-soft); border-radius: 6px; padding: .15rem .5rem; margin-bottom: .55rem; }
+.ptitle { font-weight: 700; color: var(--ink); font-size: 1.08rem; margin-bottom: .3rem; }
+.pblurb { color: var(--muted); font-size: .93rem; line-height: 1.5; min-height: 2.8em; }
+.presult { color: var(--ink); font-size: .88rem; font-weight: 600; margin-top: .6rem; }
+.case h4 { font-size: 1rem; font-weight: 700; color: var(--ink); margin: 1.2rem 0 .4rem; padding: 0; }
+.case p, .case li { color: var(--muted); line-height: 1.65; }
+.mtable { width: 100%; border-collapse: collapse; margin-top: .4rem; font-size: .93rem; }
+.mtable th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line);
+             padding: .5rem .4rem; }
+.mtable td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); color: var(--ink); }
+.mtable tr:first-child td { font-weight: 700; color: var(--accent); }
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] { gap: 1.5rem; border-bottom: 1px solid var(--line); }
+.stTabs [data-baseweb="tab"] { font-weight: 600; font-size: 1rem; padding: .7rem 0; }
+
+/* Footer */
+.foot { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 3rem;
+        padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+</style>
+"""
+)
+
+
+def html(markup: str) -> None:
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------------------
+# Hero
+# ---------------------------------------------------------------------------
+
+html(
+    f"""
+<div class="hero">
+  <div class="eyebrow">{LOCATION} · Open to Data Analyst roles</div>
+  <h1>{NAME}</h1>
+  <div class="role"><b>{HEADLINE}</b> &nbsp;·&nbsp; {TAGLINE}</div>
+  <p class="summary">{SUMMARY}</p>
+</div>
+"""
+)
+
+b1, b2, b3, b4, _ = st.columns([1.2, 1, 1, 1.1, 2])
+with b1:
+    if CV_PATH.exists():
+        st.download_button(
+            "Download CV",
+            data=CV_PATH.read_bytes(),
+            file_name="Piyush Mishra Resume.pdf",
+            mime="application/pdf",
+            type="primary",
+            icon=":material/download:",
+            use_container_width=True,
         )
-        st.write("---")
-    with st.container():
-        col3 = st.columns(1)
-        with col3[0]:
-            st.subheader("""
-            Education and Certification
-                - B.B.A. Finance (Ranchi college)
-                - Predictive analytics IIM Banglore
-                - Analyzing and Visualizing Data with Microsoft Power BI (PWC)
-                - Data Analytics Consulting (KPMG)
-                - Full Stack Data Science (Almabetter), Coursework completed certification pending
-            """)
-            st.write("---")
+with b2:
+    st.link_button("LinkedIn", LINKEDIN, icon=":material/work:", use_container_width=True)
+with b3:
+    st.link_button("GitHub", GITHUB, icon=":material/code:", use_container_width=True)
+with b4:
+    st.link_button("Email me", f"mailto:{EMAIL}", icon=":material/mail:",
+                   use_container_width=True)
 
+html(
+    '<div class="stats">'
+    + "".join(
+        f'<div class="stat"><div class="num">{n}</div><div class="lbl">{l}</div>'
+        f'<div class="sub">{s}</div></div>'
+        for n, l, s in HIGHLIGHTS
+    )
+    + "</div>"
+)
 
-if selected == 'Projects':
+# ---------------------------------------------------------------------------
+# Tabs
+# ---------------------------------------------------------------------------
 
-    page_names = ["Sales Dashboard (PowerBi)", "Nike Sales Analysis (PowerBi)", "Real State Analysis (PowerBi)", "Rossmann Sales Prediction (Python)","HEALTH INSURANCE CROSS SELL PREDICTION (Python)" ,
-                  "Netflix Dashboard (Tableau)"]
+tab_work, tab_projects, tab_skills = st.tabs(["Experience", "Projects", "Skills & Education"])
 
-    st.sidebar.title("Projects")
+with tab_work:
+    html('<div class="section-title">Where I have worked</div>')
+    html(
+        "".join(
+            f"""
+<div class="job">
+  <div class="top">
+    <div><span class="role">{j['role']}</span> · <span class="co">{j['company']}</span></div>
+    <div class="when">{j['period']} · {j['place']}</div>
+  </div>
+  <ul>{''.join(f'<li>{p}</li>' for p in j['points'])}</ul>
+</div>"""
+            for j in EXPERIENCE
+        )
+    )
 
-    # Initialize session state if not already done
-    if 'selected_page' not in st.session_state:
-        st.session_state.selected_page = page_names[0]
+with tab_projects:
+    html('<div class="section-title">Selected projects</div>')
 
-    # Create buttons in the sidebar
-    for page in page_names:
-        if st.sidebar.button(page):
-            st.session_state.selected_page = page
+    for row_start in range(0, len(PROJECTS), 3):
+        cols = st.columns(3)
+        for col, p in zip(cols, PROJECTS[row_start:row_start + 3]):
+            with col, st.container(border=True):
+                html(
+                    f"""
+<div class="pcard">
+  <span class="ptool">{p['tool']}</span>
+  <div class="ptitle">{p['title']}</div>
+  <div class="pblurb">{p['blurb']}</div>
+  <div class="presult">{p['result']}</div>
+</div>"""
+                )
 
-    # Display the selected page
-    if st.session_state.selected_page:
-        
-        
-        if st.session_state.selected_page == "Sales Dashboard (PowerBi)":
-            power_bi_embed_code = """
-            <iframe width="1024" height="612" 
-            src="https://app.powerbi.com/view?r=eyJrIjoiM2I5MWFjYWUtZTk2My00YTI2LTg1YzktMjMzODE0MWFmZDZhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
-            frameborder="0" 
-            allowFullScreen="true"></iframe>
-            """
-            st.markdown(power_bi_embed_code, unsafe_allow_html=True)
+    st.write("")
+    titles = [p["title"] for p in PROJECTS]
+    choice = st.segmented_control(
+        "Open a project", titles, default=titles[0], key="project"
+    ) or titles[0]
+    p = next(p for p in PROJECTS if p["title"] == choice)
 
-        elif st.session_state.selected_page == "Nike Sales Analysis (PowerBi)":
-            power_bi_embed_code = """
-            <iframe width="1024" height="612" 
-            src="https://app.powerbi.com/view?r=eyJrIjoiMmVjYzhhNGQtODJlNi00MzlkLTgyMGQtOWFkZGRlNmRlYTFjIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9"
-            frameborder="0" 
-            allowFullScreen="true"></iframe>
-            """
-            st.markdown(power_bi_embed_code, unsafe_allow_html=True)
-
-        elif st.session_state.selected_page == "Real State Analysis (PowerBi)":
-            power_bi_embed_code = """
-            <iframe width="1024" height="612" 
-            src="https://app.powerbi.com/view?r=eyJrIjoiYWQ4ZDNhMjUtNzAyMy00YmQ1LWE5NjUtNGFmMzAzMzRmYWJlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" 
-            frameborder="0" allowFullScreen="true"></iframe>
-            """
-            st.markdown(power_bi_embed_code, unsafe_allow_html=True)
-
-        elif st.session_state.selected_page == "Rossmann Sales Prediction (Python)":
-            st.subheader("""Rossmann-Sales-Prediction (Python)""")
-            st.markdown("[Link to Rossmann Sales Prediction Regression GitHub Repo](https://github.com/pi-mishra/Rossmann-Sales-Prediction-Regression-)")
-            st.write("""
-                   Summary
-                    This project involved merging two datasets into one dataframe called all_store, which had 1017209 rows and 18 columns. The dataframe consisted of int, object, and float datatypes, and object datatypes were later converted to int. There were no duplicate values, but six columns had null values that needed to be treated.
-                    To better understand the data the year, month, and day from the "date" column were extracted and then dropped. The "Open" column was also dropped since no sales occurred when stores were closed. Furthermore, 49% of data was missing from columns "Promo2SinceWeek," "Promo2SinceYear," and "PromoInterval," so they were dropped. Considering date as categories we have filled ‘CompetitionOpenSinceMonth’ and 'CompetitionOpenSinceYear' with mode. Considering there is no competition or the competion is so far that there is no account of the data, so filling null values with 0.
-                    The most common type of store was "a" with 551,627, followed by "d" with 312,912, "c" with 136,840, and "b" with 15,830. It was discovered that store type and sales were correlated, with more stores leading to more sales. Monday had the highest number of sales, followed by Tuesday, Friday, Wednesday, Thursday, Saturday, and Sunday. Similarly, average sales for different days of the week followed the same trend. Store B had higher average sales than other stores C, A, and D, respectively. Monthly sales over the year increased, with an increase in the number of stores leading to more customers' visits and higher sales. Sales data were right-skewed, and 17% of stores were affected by the closure of public schools. No promos were run on Saturday and Sunday, and sales increased when the promo was used.
-                    It was observed that the "CompetitionDistance" column had a large positive skewness of 2.93, indicating a heavily skewed right-tailed distribution. On the other hand, "Sales" had a small positive skewness of 0.64, indicating a slightly skewed right-tailed distribution, while "Customers" had a moderate positive skewness of 1.60, indicating a skewed right-tailed distribution.
-                    To remove outliers the IQR method was used and then one-hot encoding was performed. The data were then scaled using MinMaxScaler.
-                    Conclusion was made that the decision tree and XG boost models outperformed linear, ridge, and lasso regression models in predicting sales of Rossman stores. The decision tree model achieved an R2 score of 0.973 and a low RMSE of 538, while the XG boost model achieved an R2 score of 0.926 and a relatively low RMSE of 849. In contrast, the linear, ridge, and lasso regression models achieved similar R2 scores of around 0.893, with higher RMSE values ranging from 1021 to 1022. The decision tree and XG boost models are more accurate and may be more robust to non-linear relationships in the data, making them the preferred models for predicting sales of Rossman stores.
-                    """)
-        
-        elif st.session_state.selected_page == "HEALTH INSURANCE CROSS SELL PREDICTION (Python)":
-            st.subheader("""HEALTH INSURANCE CROSS SELL PREDICTION (Python)""")
-            st.markdown("[Link to HEALTH INSURANCE CROSS SELL PREDICTION Classification GitHub Repo](https://github.com/pi-mishra/HEALTH-INSURANCE-CROSS-SELL-PREDICTION)")
-            st.write("""
-                    Summary
-                    The dataset used for this analysis contains 381109 rows and 12 columns, consisting of 6 integer, 3 object, and 3 float columns. The data has no null or duplicate values. The mean age of the individuals in the dataset is approximately 38 years, the average annual premium is around 30564, and the average vintage (i.e., number of days that the customer has been associated with the company) is around 154 days. There is a significant amount of variation in the data, as indicated by the standard deviation. The age of the individuals ranges from 20 to 85 years, the annual premium ranges from 2630 to 540165, and the vintage ranges from 10 to 299 days.
-                    The maximum age of the individuals surveyed was 85 years old, and all of these respondents indicated that they were not interested in purchasing health insurance. As the age of the respondents increased, their level of interest in purchasing health insurance decreased. Both male and female respondents had the same minimum and maximum age ranges. However, there were more females with driving licenses compared to males. There are more male customers than female customers who have health insurance, indicating that males are more likely to purchase health insurance. Customers with a driving license are more inclined to consider purchasing health insurance, while those who were previously insured may not necessarily do so. Customers with vehicles aged between 1-2 years are more likely to buy health insurance, while those who have experienced vehicle damage are also more inclined to purchase insurance due to the associated maintenance costs.
-                    Channel 152.0 appears to outperform other channels in terms of policy sales, although the meaning of policy channel codes is unknown. Customers aged between 38 to 50 are more likely to respond to insurance sales, while those aged between 20 to 30 are less likely to do so. 45.8% of customers have been previously insured, and only 12.3% of customers have shown interest in purchasing health insurance. Age and policy sales channels appear to be highly correlated, and there are outliers in the annual premium data.
-                    After addressing the presence of outliers using the interquartile range method and multicollinearity using the variance inflation factor method, the data was split into training and testing sets. The Synthetic Minority Over-sampling Technique (SMOTE) was used to balance the dataset. A decision tree model performed the best out of all the models evaluated, with a training accuracy of 0.986 and a validation accuracy of 0.876, indicating that it is able to generalize well to unseen data. Logistic regression also performed well, with a validation accuracy of around 0.80, but not as well as the decision tree model. Hyperparameter tuning using random search and grid search did not lead to significant improvements in performance for any of the models.
-                    In conclusion, based on the evaluation of the models, the decision tree model may be recommended for this project as it provides a high level of accuracy and is able to generalize well. However, further analysis and evaluation may be necessary to determine the best model for this specific project.
-                    """)
-            
-        elif st.session_state.selected_page == "Netflix Dashboard (Tableau)":
-            tableau_embed_code = """
-            <div class='tableauPlaceholder' id='viz1718117309958' style='position: relative'>
-                <noscript>
-                    <a href='#'>
-                        <img alt='Netflix ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ne&#47;NetflixmovieandTVseriesdashboard&#47;Netflix&#47;1_rss.png' style='border: none' />
-                    </a>
-                </noscript>
-                <object class='tableauViz' style='display:none;'>
-                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-                    <param name='embed_code_version' value='3' />
-                    <param name='site_root' value='' />
-                    <param name='name' value='NetflixmovieandTVseriesdashboard&#47;Netflix' />
-                    <param name='tabs' value='no' />
-                    <param name='toolbar' value='yes' />
-                    <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ne&#47;NetflixmovieandTVseriesdashboard&#47;Netflix&#47;1.png' />
-                    <param name='animate_transition' value='yes' />
-                    <param name='display_static_image' value='yes' />
-                    <param name='display_spinner' value='yes' />
-                    <param name='display_overlay' value='yes' />
-                    <param name='display_count' value='yes' />
-                    <param name='language' value='en-US' />
-                </object>
-            </div>
-            <script type='text/javascript'>
-                var divElement = document.getElementById('viz1718117309958');
-                var vizElement = divElement.getElementsByTagName('object')[0];
-                if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1400px';vizElement.style.height='827px';} 
-                else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1400px';vizElement.style.height='827px';} 
-                else { vizElement.style.width='100%';vizElement.style.height='2277px';} 
-                var scriptElement = document.createElement('script');
-                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-                vizElement.parentNode.insertBefore(scriptElement, vizElement);
-            </script>
-            """
-
-            st.components.v1.html(tableau_embed_code, height=850, scrolling=True)
-
+    with st.container(border=True):
+        if p["kind"] == "embed":
+            html(f'<div class="ptitle">{p["title"]} <span class="ptool">{p["tool"]}</span></div>')
+            components.iframe(p["url"], height=640, scrolling=True)
+            st.link_button("Open full screen", p["url"], icon=":material/open_in_new:")
         else:
-            st.write("No page selected")
+            headers = p.get("metric_headers", ("Model", "R²", "RMSE"))
+            table = (
+                '<table class="mtable"><tr>'
+                + "".join(f"<th>{h}</th>" for h in headers)
+                + "</tr>"
+                + "".join(
+                    "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>"
+                    for row in p["metrics"]
+                )
+                + "</table>"
+            )
+            html(
+                f"""
+<div class="case">
+  <div class="ptitle">{p['title']} <span class="ptool">{p['tool']}</span></div>
+  <h4>Problem</h4><p>{p['problem']}</p>
+  <h4>Approach</h4><ul>{''.join(f'<li>{a}</li>' for a in p['approach'])}</ul>
+  <h4>What the data showed</h4><ul>{''.join(f'<li>{f}</li>' for f in p['findings'])}</ul>
+  <h4>Results</h4>{table}
+</div>"""
+            )
+            st.write("")
+            st.link_button("View code on GitHub", p["repo"], icon=":material/code:")
+
+with tab_skills:
+    left, right = st.columns([1.3, 1], gap="large")
+    with left:
+        html('<div class="section-title">Skills</div>')
+        html(
+            "".join(
+                f'<div class="chip-group"><h4>{group}</h4>'
+                + "".join(
+                    f'<span class="chip{"" if i < 2 else " plain"}">{s}</span>'
+                    for s in items
+                )
+                + "</div>"
+                for i, (group, items) in enumerate(SKILLS.items())
+            )
+        )
+    with right:
+        html('<div class="section-title">Education & certifications</div>')
+        html(
+            "".join(
+                f'<div class="edu"><div class="t">{t}</div><div class="s">{s}</div></div>'
+                for t, s in EDUCATION
+            )
+        )
+
+# ---------------------------------------------------------------------------
+# Footer
+# ---------------------------------------------------------------------------
+
+contact = [f'<a href="mailto:{EMAIL}">{EMAIL}</a>', f'<a href="{LINKEDIN}" target="_blank">LinkedIn</a>',
+           f'<a href="{GITHUB}" target="_blank">GitHub</a>']
+if SHOW_PHONE:
+    contact.insert(1, PHONE)
+html(
+    f'<div class="foot">Let\'s talk data. &nbsp;{" &nbsp;·&nbsp; ".join(contact)}'
+    f'<br><br>© {NAME}</div>'
+)
